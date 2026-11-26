@@ -82,14 +82,14 @@ const routeLabels: Record<Route, string> = {
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mint to-cyan text-ink-950 shadow-[0_8px_28px_rgba(245,183,77,0.28)]">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mint to-cyan text-ink-950 shadow-[0_8px_28px_rgba(255,176,0,0.28)]">
         <ShieldCheck className="h-5 w-5" strokeWidth={2.4} />
         <span className="absolute -inset-1 rounded-2xl border border-mint/20" />
       </div>
       {!compact && (
         <div className="leading-tight">
           <p className="font-display text-[15px] font-bold tracking-tight text-white">Evidence Lock</p>
-          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-slate-500">Tamper-evident vault</p>
+          <p className="text-[9px] font-bold uppercase tracking-[0.22em] text-neutral-500">Tamper-evident vault</p>
         </div>
       )}
     </div>
@@ -101,7 +101,7 @@ function kindMeta(kind: EvidenceKind) {
     photo: { label: 'Photo', icon: Camera, tone: 'cyan' as const },
     audio: { label: 'Audio', icon: Mic, tone: 'mint' as const },
     video: { label: 'Video', icon: MonitorUp, tone: 'amber' as const },
-    screen: { label: 'Screen', icon: ScanLine, tone: 'slate' as const },
+    screen: { label: 'Screen', icon: ScanLine, tone: 'neutral' as const },
   }
   return map[kind]
 }
@@ -131,7 +131,7 @@ function PageHeader({
       <div>
         <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.24em] text-mint">{eyebrow}</p>
         <h1 className="font-display text-3xl font-bold tracking-tight text-white sm:text-[34px]">{title}</h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500">{description}</p>
+        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-neutral-500">{description}</p>
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
@@ -163,7 +163,7 @@ function UnlockScreen({
         transition={{ duration: 0.5 }}
         className="grid w-full max-w-[1080px] overflow-hidden rounded-[30px] border border-white/10 bg-ink-900/70 shadow-[0_40px_120px_rgba(0,0,0,0.6)] backdrop-blur-2xl lg:grid-cols-[1.05fr_0.95fr]"
       >
-        <section className="relative hidden overflow-hidden border-r border-white/[0.07] bg-gradient-to-br from-[#0d1a25] via-[#0a101b] to-[#0b1720] p-10 lg:block">
+        <section className="relative hidden overflow-hidden border-r border-white/[0.07] bg-gradient-to-br from-[#0a0a0a] via-[#000000] to-[#070707] p-10 lg:block">
           <div className="grid-bg absolute inset-0" />
           <div className="absolute -left-24 top-10 h-72 w-72 rounded-full bg-mint/10 blur-[110px]" />
           <div className="absolute bottom-0 right-0 h-72 w-72 rounded-full bg-cyan/10 blur-[120px]" />
@@ -184,18 +184,18 @@ function UnlockScreen({
                 <motion.div
                   animate={{ scale: [1, 1.04, 1] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-mint/20 to-cyan/10 shadow-[0_0_80px_rgba(245,183,77,0.18)]"
+                  className="relative flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-mint/20 to-cyan/10 shadow-[0_0_80px_rgba(255,176,0,0.18)]"
                 >
                   <Fingerprint className="h-16 w-16 text-mint" strokeWidth={1.2} />
                 </motion.div>
-                <div className="scan-line absolute left-8 right-8 h-px bg-gradient-to-r from-transparent via-mint to-transparent shadow-[0_0_16px_rgba(245,183,77,0.8)]" />
+                <div className="scan-line absolute left-8 right-8 h-px bg-gradient-to-r from-transparent via-mint to-transparent shadow-[0_0_16px_rgba(255,176,0,0.8)]" />
               </div>
             </div>
             <div>
               <h2 className="text-balance font-display text-4xl font-bold leading-[1.08] tracking-tight text-white">
                 Proof that stays <span className="text-mint">untouched.</span>
               </h2>
-              <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-neutral-400">
                 Capture it. Fingerprint it. Seal it. Every record is chained, timestamped and ready to verify.
               </p>
               <div className="mt-8 space-y-3">
@@ -204,7 +204,7 @@ function UnlockScreen({
                   ['Offline-first vault', HardDrive],
                   ['Certificate ready', FileCheck2],
                 ].map(([label, Icon]) => (
-                  <div key={label as string} className="flex items-center gap-3 text-sm text-slate-300">
+                  <div key={label as string} className="flex items-center gap-3 text-sm text-neutral-300">
                     <span className="flex h-7 w-7 items-center justify-center rounded-lg border border-mint/20 bg-mint/[0.07] text-mint">
                       <Icon className="h-3.5 w-3.5" />
                     </span>
@@ -216,18 +216,18 @@ function UnlockScreen({
           </div>
         </section>
 
-        <section className="relative bg-[#080d16] p-7 sm:p-10 lg:p-12">
+        <section className="relative bg-[#030303] p-7 sm:p-10 lg:p-12">
           <div className="flex items-center justify-between">
             <BrandMark />
-            <Badge tone="slate"><LockKeyhole className="h-3 w-3" /> Locked</Badge>
+            <Badge tone="neutral"><LockKeyhole className="h-3 w-3" /> Locked</Badge>
           </div>
           <div className="mt-14 lg:mt-20">
-            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-slate-500">Private access</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-neutral-500">Private access</p>
             <h1 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">Welcome back</h1>
-            <p className="mt-2 text-sm text-slate-500">Enter your 4-digit code to open your vault.</p>
+            <p className="mt-2 text-sm text-neutral-500">Enter your 4-digit code to open your vault.</p>
           </div>
           <div className="mt-8">
-            <label className="mb-2 block text-xs font-semibold text-slate-400">Access code</label>
+            <label className="mb-2 block text-xs font-semibold text-neutral-400">Access code</label>
             <div className="relative">
               <Input
                 type={showPin ? 'text' : 'password'}
@@ -246,7 +246,7 @@ function UnlockScreen({
               <button
                 type="button"
                 onClick={onTogglePin}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-slate-200"
+                className="absolute right-4 top-1/2 -tranneutral-y-1/2 text-neutral-500 transition hover:text-neutral-200"
                 aria-label={showPin ? 'Hide code' : 'Show code'}
               >
                 {showPin ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -270,7 +270,7 @@ function UnlockScreen({
           </Button>
           <div className="my-7 flex items-center gap-3">
             <span className="h-px flex-1 bg-white/[0.07]" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">Demo access</span>
+            <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-600">Demo access</span>
             <span className="h-px flex-1 bg-white/[0.07]" />
           </div>
           <div className="grid grid-cols-2 gap-3">
@@ -281,8 +281,8 @@ function UnlockScreen({
               <EyeOff className="h-4 w-4 text-amber" /> Dummy
             </Button>
           </div>
-          <p className="mt-6 text-center text-[11px] leading-relaxed text-slate-600">
-            Secure PIN <span className="text-slate-400">2468</span> · Dummy code <span className="text-slate-400">1111</span>
+          <p className="mt-6 text-center text-[11px] leading-relaxed text-neutral-600">
+            Secure PIN <span className="text-neutral-400">2468</span> · Dummy code <span className="text-neutral-400">1111</span>
           </p>
         </section>
       </motion.div>
@@ -321,7 +321,7 @@ function AppShell({
       <aside className="sticky top-0 hidden h-screen w-[252px] shrink-0 flex-col border-r border-white/[0.07] bg-ink-950/60 px-5 py-6 backdrop-blur-xl lg:flex">
         <div className="px-2"><BrandMark /></div>
         <div className="mt-10">
-          <p className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[0.24em] text-slate-600">Workspace</p>
+          <p className="mb-3 px-3 text-[9px] font-bold uppercase tracking-[0.24em] text-neutral-600">Workspace</p>
           <nav className="space-y-1">
             {nav.map(({ route: item, label, icon: Icon }) => (
               <button
@@ -330,8 +330,8 @@ function AppShell({
                 className={cn(
                   'group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
                   route === item
-                    ? 'bg-mint/[0.1] text-mint-soft shadow-[inset_0_0_0_1px_rgba(245,183,77,0.14)]'
-                    : 'text-slate-500 hover:bg-white/[0.04] hover:text-slate-200',
+                    ? 'bg-mint/[0.1] text-mint-soft shadow-[inset_0_0_0_1px_rgba(255,176,0,0.14)]'
+                    : 'text-neutral-500 hover:bg-white/[0.04] hover:text-neutral-200',
                 )}
               >
                 <Icon className={cn('h-4 w-4', route === item && 'text-mint')} />
@@ -346,7 +346,7 @@ function AppShell({
             onClick={() => onNavigate('settings')}
             className={cn(
               'flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
-              route === 'settings' ? 'bg-white/[0.07] text-white' : 'text-slate-500 hover:bg-white/[0.04] hover:text-slate-200',
+              route === 'settings' ? 'bg-white/[0.07] text-white' : 'text-neutral-500 hover:bg-white/[0.04] hover:text-neutral-200',
             )}
           >
             <Settings2 className="h-4 w-4" /> Settings
@@ -357,11 +357,11 @@ function AppShell({
             </Button>
           )}
           <div className="rounded-2xl border border-white/[0.07] bg-white/[0.025] p-4">
-            <div className="flex items-center gap-2 text-xs font-semibold text-slate-300">
+            <div className="flex items-center gap-2 text-xs font-semibold text-neutral-300">
               <span className={cn('h-2 w-2 rounded-full', settings.offline ? 'bg-mint' : 'bg-amber')} />
               {settings.offline ? 'Offline mode active' : 'Connected'}
             </div>
-            <p className="mt-2 text-[11px] leading-relaxed text-slate-600">
+            <p className="mt-2 text-[11px] leading-relaxed text-neutral-600">
               {settings.offline ? 'Local vault only. No evidence leaves this device.' : 'Trusted timestamp service available.'}
             </p>
           </div>
@@ -376,9 +376,9 @@ function AppShell({
           <div className="mx-auto flex max-w-[1400px] items-center justify-between gap-3 px-5 py-4 lg:px-8">
             <div className="lg:hidden"><BrandMark compact /></div>
             <div className="hidden items-center gap-2 text-sm lg:flex">
-              <span className="text-slate-600">Workspace</span>
-              <ChevronRight className="h-3 w-3 text-slate-700" />
-              <span className="font-semibold text-slate-300">{routeLabels[route]}</span>
+              <span className="text-neutral-600">Workspace</span>
+              <ChevronRight className="h-3 w-3 text-neutral-700" />
+              <span className="font-semibold text-neutral-300">{routeLabels[route]}</span>
             </div>
             <div className="ml-auto flex items-center gap-2">
               {guest && <Badge tone="amber"><EyeOff className="h-3 w-3" /> Dummy mode</Badge>}
@@ -403,7 +403,7 @@ function AppShell({
                 onClick={() => onNavigate(item)}
                 className={cn(
                   'flex min-w-[58px] flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-semibold transition',
-                  route === item ? 'text-mint' : 'text-slate-600',
+                  route === item ? 'text-mint' : 'text-neutral-600',
                 )}
               >
                 <Icon className="h-[18px] w-[18px]" />
@@ -414,7 +414,7 @@ function AppShell({
               onClick={() => onNavigate('settings')}
               className={cn(
                 'flex min-w-[58px] flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-semibold transition',
-                route === 'settings' ? 'text-mint' : 'text-slate-600',
+                route === 'settings' ? 'text-mint' : 'text-neutral-600',
               )}
             >
               <Settings2 className="h-[18px] w-[18px]" />
@@ -458,7 +458,7 @@ function Dashboard({
             <h2 className="mt-6 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
               This is your safe screen.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 text-sm leading-relaxed text-neutral-400">
               You entered the dummy code. Evidence, hashes and certificates stay hidden. Press quick exit at any time to leave instantly.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -476,7 +476,7 @@ function Dashboard({
             <Panel key={title as string} className="p-5">
               <Icon className="h-5 w-5 text-mint" />
               <p className="mt-4 text-sm font-semibold text-white">{title as string}</p>
-              <p className="mt-1 text-xs leading-relaxed text-slate-500">{text as string}</p>
+              <p className="mt-1 text-xs leading-relaxed text-neutral-500">{text as string}</p>
             </Panel>
           ))}
         </div>
@@ -509,7 +509,7 @@ function Dashboard({
             <h2 className="text-balance mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-[42px]">
               Seal the moment.<br /><span className="text-mint">Protect the proof.</span>
             </h2>
-            <p className="mt-4 max-w-lg text-sm leading-relaxed text-slate-400">
+            <p className="mt-4 max-w-lg text-sm leading-relaxed text-neutral-400">
               Each item receives a SHA-256 fingerprint, a trusted time reference and a link to the previous record. One changed byte is enough to break the chain.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -518,19 +518,19 @@ function Dashboard({
             </div>
             <div className="mt-7 flex items-center gap-3 rounded-xl border border-white/[0.07] bg-black/20 px-4 py-3">
               <Hash className="h-4 w-4 shrink-0 text-mint" />
-              <span className="hash-mono truncate text-[11px] text-slate-500">{shortHash(chainHead, 28, 10)}</span>
-              <Badge tone="slate" className="ml-auto shrink-0">Latest</Badge>
+              <span className="hash-mono truncate text-[11px] text-neutral-500">{shortHash(chainHead, 28, 10)}</span>
+              <Badge tone="neutral" className="ml-auto shrink-0">Latest</Badge>
             </div>
           </div>
           <div className="relative mx-auto flex h-40 w-40 items-center justify-center lg:mx-0">
             <div
               className="absolute inset-0 rounded-full"
-              style={{ background: `conic-gradient(#f5b74d ${Math.max(72, 100 - flagged * 6)}%, rgba(255,255,255,0.06) 0)` }}
+              style={{ background: `conic-gradient(#ffb000 ${Math.max(72, 100 - flagged * 6)}%, rgba(255,255,255,0.06) 0)` }}
             />
             <div className="absolute inset-3 rounded-full bg-ink-900" />
             <div className="relative text-center">
               <p className="font-display text-3xl font-bold text-white">{Math.max(72, 100 - flagged * 6)}%</p>
-              <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-500">Chain health</p>
+              <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-500">Chain health</p>
             </div>
           </div>
         </div>
@@ -541,7 +541,7 @@ function Dashboard({
           ['Sealed records', evidence.length, ShieldCheck, 'mint'],
           ['Needs review', flagged, ShieldAlert, 'amber'],
           ['Storage used', '52 MB', HardDrive, 'cyan'],
-          ['Last sync', '2m ago', Clock, 'slate'],
+          ['Last sync', '2m ago', Clock, 'neutral'],
         ] as const).map(([label, value, Icon, tone]) => (
           <Panel key={label as string} className="p-5">
             <div className="flex items-start justify-between">
@@ -550,14 +550,14 @@ function Dashboard({
                 tone === 'mint' && 'bg-mint/10 text-mint',
                 tone === 'amber' && 'bg-amber/10 text-amber',
                 tone === 'cyan' && 'bg-cyan/10 text-cyan',
-                tone === 'slate' && 'bg-white/[0.05] text-slate-400',
+                tone === 'neutral' && 'bg-white/[0.05] text-neutral-400',
               )}>
                 <Icon className="h-4 w-4" />
               </span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-slate-700" />
+              <ArrowUpRight className="h-3.5 w-3.5 text-neutral-700" />
             </div>
             <p className="mt-5 font-display text-2xl font-bold text-white">{value as string}</p>
-            <p className="mt-1 text-xs text-slate-500">{label as string}</p>
+            <p className="mt-1 text-xs text-neutral-500">{label as string}</p>
           </Panel>
         ))}
       </div>
@@ -567,7 +567,7 @@ function Dashboard({
           <button
             key={title}
             onClick={() => onNavigate(route)}
-            className="group rounded-3xl border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:-translate-y-0.5 hover:border-mint/25 hover:bg-white/[0.05]"
+            className="group rounded-3xl border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:-tranneutral-y-0.5 hover:border-mint/25 hover:bg-white/[0.05]"
           >
             <span className={cn(
               'flex h-10 w-10 items-center justify-center rounded-xl',
@@ -578,7 +578,7 @@ function Dashboard({
               <Icon className="h-4 w-4" />
             </span>
             <p className="mt-5 text-sm font-bold text-white">{title}</p>
-            <p className="mt-1 text-xs text-slate-500">{text}</p>
+            <p className="mt-1 text-xs text-neutral-500">{text}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold text-mint opacity-0 transition group-hover:opacity-100">
               Open <ChevronRight className="h-3 w-3" />
             </span>
@@ -590,7 +590,7 @@ function Dashboard({
         <div className="flex items-center justify-between border-b border-white/[0.07] px-6 py-5">
           <div>
             <h3 className="font-display text-base font-bold text-white">Recent evidence</h3>
-            <p className="mt-1 text-xs text-slate-500">Newest first · hash chained</p>
+            <p className="mt-1 text-xs text-neutral-500">Newest first · hash chained</p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => onNavigate('library')}>View all <ChevronRight className="h-3.5 w-3.5" /></Button>
         </div>
@@ -605,14 +605,14 @@ function Dashboard({
                 onClick={() => onOpenEvidence(item)}
                 className="flex w-full items-center gap-4 px-6 py-4 text-left transition hover:bg-white/[0.025]"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-slate-300">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.07] bg-white/[0.04] text-neutral-300">
                   <Icon className="h-4 w-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-slate-200">{item.title}</span>
-                  <span className="hash-mono mt-1 block truncate text-[10px] text-slate-600">{shortHash(item.hash, 18, 8)}</span>
+                  <span className="block truncate text-sm font-semibold text-neutral-200">{item.title}</span>
+                  <span className="hash-mono mt-1 block truncate text-[10px] text-neutral-600">{shortHash(item.hash, 18, 8)}</span>
                 </span>
-                <span className="hidden text-xs text-slate-600 sm:block">{timeAgo(item.createdAt)}</span>
+                <span className="hidden text-xs text-neutral-600 sm:block">{timeAgo(item.createdAt)}</span>
                 <Badge tone={status.tone}>{status.label}</Badge>
               </button>
             )
@@ -678,14 +678,14 @@ function CaptureScreen({
                     : 'border-white/[0.07] bg-white/[0.02] hover:border-white/15',
                 )}
               >
-                <Icon className={cn('h-4 w-4', kind === tab ? 'text-mint' : 'text-slate-500')} />
-                <p className={cn('mt-3 text-xs font-bold', kind === tab ? 'text-white' : 'text-slate-400')}>{label}</p>
-                <p className="mt-0.5 text-[10px] text-slate-600">{hint}</p>
+                <Icon className={cn('h-4 w-4', kind === tab ? 'text-mint' : 'text-neutral-500')} />
+                <p className={cn('mt-3 text-xs font-bold', kind === tab ? 'text-white' : 'text-neutral-400')}>{label}</p>
+                <p className="mt-0.5 text-[10px] text-neutral-600">{hint}</p>
               </button>
             ))}
           </div>
 
-          <div className="relative mt-6 flex min-h-[320px] items-center justify-center overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#070c14]">
+          <div className="relative mt-6 flex min-h-[320px] items-center justify-center overflow-hidden rounded-[26px] border border-white/[0.08] bg-[#000000]">
             <div className="grid-bg absolute inset-0 opacity-80" />
             <div className="absolute left-6 top-6 h-12 w-12 rounded-tl-2xl border-l-2 border-t-2 border-mint/60" />
             <div className="absolute right-6 top-6 h-12 w-12 rounded-tr-2xl border-r-2 border-t-2 border-mint/60" />
@@ -697,10 +697,10 @@ function CaptureScreen({
                 {(() => { const Icon = tabs.find((t) => t.kind === kind)!.icon; return <Icon className="h-9 w-9 text-mint" strokeWidth={1.4} /> })()}
               </div>
               <p className="mt-5 font-display text-lg font-bold text-white">{tabs.find((t) => t.kind === kind)!.label} capture</p>
-              <p className="mt-1 text-xs text-slate-500">Original stays on this device</p>
+              <p className="mt-1 text-xs text-neutral-500">Original stays on this device</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <label htmlFor="capture-file">
-                  <span className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-mint to-cyan px-5 text-sm font-semibold text-ink-950 shadow-[0_10px_34px_rgba(245,183,77,0.22)]">
+                  <span className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-mint to-cyan px-5 text-sm font-semibold text-ink-950 shadow-[0_10px_34px_rgba(255,176,0,0.22)]">
                     <UploadCloud className="h-4 w-4" /> Choose file
                   </span>
                   <input
@@ -721,7 +721,7 @@ function CaptureScreen({
           <AnimatePresence mode="wait">
             {busy && (
               <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mt-5">
-                <div className="mb-2 flex justify-between text-xs text-slate-500"><span>Fingerprinting original</span><span>SHA-256</span></div>
+                <div className="mb-2 flex justify-between text-xs text-neutral-500"><span>Fingerprinting original</span><span>SHA-256</span></div>
                 <div className="h-1.5 overflow-hidden rounded-full bg-white/[0.06]"><div className="shimmer h-full w-full rounded-full" /></div>
               </motion.div>
             )}
@@ -734,9 +734,9 @@ function CaptureScreen({
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge tone="mint"><CheckCircle2 className="h-3 w-3" /> Fingerprint created</Badge>
-                  <span className="truncate text-xs text-slate-500">{file ? file.name : 'Simulated original'}</span>
+                  <span className="truncate text-xs text-neutral-500">{file ? file.name : 'Simulated original'}</span>
                 </div>
-                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">SHA-256 digest</p>
+                <p className="mt-4 text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-600">SHA-256 digest</p>
                 <div className="mt-2 flex items-center gap-3 rounded-xl border border-white/[0.07] bg-black/25 px-4 py-3">
                   <code className="hash-mono min-w-0 flex-1 break-all text-[11px] leading-relaxed text-mint-soft">{hash}</code>
                 </div>
@@ -754,7 +754,7 @@ function CaptureScreen({
               <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint/10 text-mint"><Fingerprint className="h-5 w-5" /></span>
               <div>
                 <h3 className="font-display text-base font-bold text-white">Integrity pipeline</h3>
-                <p className="text-xs text-slate-500">Runs before anything is stored</p>
+                <p className="text-xs text-neutral-500">Runs before anything is stored</p>
               </div>
             </div>
             <div className="mt-6 space-y-5">
@@ -769,15 +769,15 @@ function CaptureScreen({
                   <div className="flex flex-col items-center">
                     <span className={cn(
                       'flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border',
-                      hash ? 'border-mint/30 bg-mint/[0.08] text-mint' : 'border-white/[0.08] bg-white/[0.03] text-slate-500',
+                      hash ? 'border-mint/30 bg-mint/[0.08] text-mint' : 'border-white/[0.08] bg-white/[0.03] text-neutral-500',
                     )}>
                       <Icon className="h-3.5 w-3.5" />
                     </span>
                     {index < steps.length - 1 && <span className="mt-2 h-7 w-px bg-white/[0.07]" />}
                   </div>
                   <div className="pt-1">
-                    <p className="text-sm font-semibold text-slate-200">{title as string}</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-500">{text as string}</p>
+                    <p className="text-sm font-semibold text-neutral-200">{title as string}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-neutral-500">{text as string}</p>
                   </div>
                 </motion.div>
               ))}
@@ -838,7 +838,7 @@ function LibraryScreen({
       />
       <Panel className="mb-5 flex flex-col gap-4 p-4 sm:flex-row sm:items-center">
         <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
+          <Search className="absolute left-4 top-1/2 h-4 w-4 -tranneutral-y-1/2 text-neutral-600" />
           <Input value={query} onChange={(e) => onQuery(e.target.value)} placeholder="Search title, ID or hash..." className="pl-11" />
         </div>
         <div className="no-scrollbar flex gap-2 overflow-x-auto">
@@ -848,7 +848,7 @@ function LibraryScreen({
               onClick={() => onFilter(id)}
               className={cn(
                 'shrink-0 rounded-lg px-3 py-2 text-xs font-semibold transition',
-                filter === id ? 'bg-mint text-ink-950' : 'bg-white/[0.04] text-slate-500 hover:bg-white/[0.08] hover:text-slate-300',
+                filter === id ? 'bg-mint text-ink-950' : 'bg-white/[0.04] text-neutral-500 hover:bg-white/[0.08] hover:text-neutral-300',
               )}
             >
               {label}
@@ -859,9 +859,9 @@ function LibraryScreen({
 
       {filtered.length === 0 ? (
         <Panel className="flex flex-col items-center justify-center p-14 text-center">
-          <Search className="h-8 w-8 text-slate-700" />
-          <p className="mt-4 text-sm font-semibold text-slate-300">No matching records</p>
-          <p className="mt-1 text-xs text-slate-600">Try a different search or filter.</p>
+          <Search className="h-8 w-8 text-neutral-700" />
+          <p className="mt-4 text-sm font-semibold text-neutral-300">No matching records</p>
+          <p className="mt-1 text-xs text-neutral-600">Try a different search or filter.</p>
         </Panel>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -877,22 +877,22 @@ function LibraryScreen({
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: Math.min(index * 0.04, 0.3) }}
                 onClick={() => onSelect(item)}
-                className="group rounded-3xl border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:-translate-y-1 hover:border-mint/25 hover:bg-white/[0.05]"
+                className="group rounded-3xl border border-white/[0.08] bg-white/[0.025] p-5 text-left transition hover:-tranneutral-y-1 hover:border-mint/25 hover:bg-white/[0.05]"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-slate-300">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-neutral-300">
                     <Icon className="h-4 w-4" />
                   </span>
                   <Badge tone={status.tone}><span className={cn('h-1.5 w-1.5 rounded-full', status.dot)} />{status.label}</Badge>
                 </div>
                 <p className="mt-5 truncate text-sm font-bold text-white">{item.title}</p>
-                <p className="mt-1 text-[11px] text-slate-600">{item.id} · {meta.label} · {item.size}</p>
+                <p className="mt-1 text-[11px] text-neutral-600">{item.id} · {meta.label} · {item.size}</p>
                 <div className="mt-4 rounded-xl border border-white/[0.06] bg-black/20 px-3 py-2.5">
-                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-slate-600">SHA-256</p>
-                  <p className="hash-mono mt-1 truncate text-[10px] text-slate-400">{item.hash}</p>
+                  <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-neutral-600">SHA-256</p>
+                  <p className="hash-mono mt-1 truncate text-[10px] text-neutral-400">{item.hash}</p>
                 </div>
                 <div className="mt-4 flex items-center justify-between text-[11px]">
-                  <span className="text-slate-600">{timeAgo(item.createdAt)}</span>
+                  <span className="text-neutral-600">{timeAgo(item.createdAt)}</span>
                   <span className="inline-flex items-center gap-1 font-semibold text-mint opacity-0 transition group-hover:opacity-100">
                     Details <ChevronRight className="h-3 w-3" />
                   </span>
@@ -961,21 +961,21 @@ function VerifyScreen({
               {state === 'scanning' && <span className="fingerprint-ring absolute inset-0 rounded-3xl border border-mint/40" />}
             </div>
             <p className="mt-6 font-display text-lg font-bold text-white">Drop the original here</p>
-            <p className="mt-2 max-w-sm text-xs leading-relaxed text-slate-500">
+            <p className="mt-2 max-w-sm text-xs leading-relaxed text-neutral-500">
               We compute its SHA-256 digest locally and compare it with your sealed records.
             </p>
-            <span className="mt-6 inline-flex h-10 items-center rounded-xl border border-white/10 bg-white/[0.05] px-4 text-xs font-semibold text-slate-300">
+            <span className="mt-6 inline-flex h-10 items-center rounded-xl border border-white/10 bg-white/[0.05] px-4 text-xs font-semibold text-neutral-300">
               Browse files
             </span>
-            {file && <p className="hash-mono mt-4 max-w-full truncate text-[10px] text-slate-600">{file.name}</p>}
+            {file && <p className="hash-mono mt-4 max-w-full truncate text-[10px] text-neutral-600">{file.name}</p>}
           </label>
           <Panel className="p-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-slate-600">Or paste a digest</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-neutral-600">Or paste a digest</p>
             <div className="mt-3 flex flex-col gap-3 sm:flex-row">
               <Input value={input} onChange={(e) => onInput(e.target.value)} placeholder="64-character SHA-256 hash" className="hash-mono text-xs" />
               <Button variant="secondary" onClick={onHash} disabled={!input.trim() || state === 'scanning'}>Compare</Button>
             </div>
-            <button onClick={onSample} className="mt-3 text-xs font-semibold text-slate-500 transition hover:text-mint">
+            <button onClick={onSample} className="mt-3 text-xs font-semibold text-neutral-500 transition hover:text-mint">
               Try a tampered sample →
             </button>
           </Panel>
@@ -988,10 +988,10 @@ function VerifyScreen({
                 <Panel className="flex min-h-[330px] flex-col items-center justify-center p-8 text-center">
                   <div className="relative flex h-28 w-28 items-center justify-center">
                     {[0, 1].map((i) => <span key={i} className="fingerprint-ring absolute inset-0 rounded-full border border-white/[0.07]" style={{ animationDelay: `${i * 1.4}s` }} />)}
-                    <Fingerprint className="h-14 w-14 text-slate-700" strokeWidth={1} />
+                    <Fingerprint className="h-14 w-14 text-neutral-700" strokeWidth={1} />
                   </div>
-                  <p className="mt-6 font-display text-lg font-bold text-slate-300">Awaiting original</p>
-                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-slate-600">The result will appear here with the exact digest and matching record.</p>
+                  <p className="mt-6 font-display text-lg font-bold text-neutral-300">Awaiting original</p>
+                  <p className="mt-2 max-w-xs text-xs leading-relaxed text-neutral-600">The result will appear here with the exact digest and matching record.</p>
                 </Panel>
               </motion.div>
             )}
@@ -999,11 +999,11 @@ function VerifyScreen({
               <motion.div key="scanning" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <Panel className="flex min-h-[330px] flex-col items-center justify-center p-8 text-center">
                   <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-mint/20 bg-mint/[0.04]">
-                    <div className="scan-line absolute left-4 right-4 h-px bg-mint shadow-[0_0_16px_rgba(245,183,77,0.8)]" />
+                    <div className="scan-line absolute left-4 right-4 h-px bg-mint shadow-[0_0_16px_rgba(255,176,0,0.8)]" />
                     <Hash className="h-12 w-12 text-mint" strokeWidth={1.2} />
                   </div>
                   <p className="mt-6 font-display text-lg font-bold text-white">Computing digest…</p>
-                  <p className="mt-2 text-xs text-slate-500">Reading bytes locally · SHA-256</p>
+                  <p className="mt-2 text-xs text-neutral-500">Reading bytes locally · SHA-256</p>
                 </Panel>
               </motion.div>
             )}
@@ -1019,7 +1019,7 @@ function VerifyScreen({
                   <h3 className="mt-5 font-display text-2xl font-bold text-white">
                     {result.ok ? 'Integrity confirmed' : 'No sealed match'}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-400">
+                  <p className="mt-2 text-sm leading-relaxed text-neutral-400">
                     {result.ok
                       ? 'The digest matches a sealed record. This file has not changed since it was fingerprinted.'
                       : 'This digest does not match any sealed record. The file may have been altered, or it is a new original.'}
@@ -1031,12 +1031,12 @@ function VerifyScreen({
                         <Badge tone="mint"><BadgeCheck className="h-3 w-3" /> Match</Badge>
                       </div>
                       <p className="hash-mono mt-2 break-all text-[10px] leading-relaxed text-mint-soft">{result.match.hash}</p>
-                      <p className="mt-2 text-[11px] text-slate-500">Sealed {formatDate(result.match.createdAt)}</p>
+                      <p className="mt-2 text-[11px] text-neutral-500">Sealed {formatDate(result.match.createdAt)}</p>
                     </div>
                   )}
                   <div className="mt-5">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-600">Computed digest</p>
-                    <p className="hash-mono mt-2 break-all rounded-xl border border-white/[0.07] bg-black/25 px-3 py-2.5 text-[10px] leading-relaxed text-slate-400">{result.hash}</p>
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-600">Computed digest</p>
+                    <p className="hash-mono mt-2 break-all rounded-xl border border-white/[0.07] bg-black/25 px-3 py-2.5 text-[10px] leading-relaxed text-neutral-400">{result.hash}</p>
                   </div>
                   {result.ok && (
                     <Button variant="secondary" className="mt-5" onClick={onCertificate}>
@@ -1050,7 +1050,7 @@ function VerifyScreen({
           <Panel className="p-5">
             <div className="flex gap-3">
               <Shield className="mt-0.5 h-4 w-4 shrink-0 text-mint" />
-              <p className="text-xs leading-relaxed text-slate-500">
+              <p className="text-xs leading-relaxed text-neutral-500">
                 A matching hash proves the bytes are unchanged. It does not prove the event happened — that remains for a court to decide.
               </p>
             </div>
@@ -1090,7 +1090,7 @@ function CertificateScreen({
           <div className="flex items-center justify-between">
             <div>
               <h3 className="font-display text-base font-bold text-white">Select records</h3>
-              <p className="mt-1 text-xs text-slate-500">{selectedIds.length} of {evidence.length} selected</p>
+              <p className="mt-1 text-xs text-neutral-500">{selectedIds.length} of {evidence.length} selected</p>
             </div>
             <Button variant="ghost" size="sm" onClick={onSelectAll}>Select all</Button>
           </div>
@@ -1114,8 +1114,8 @@ function CertificateScreen({
                     {checked && <Check className="h-3 w-3" strokeWidth={3} />}
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-semibold text-slate-200">{item.title}</span>
-                    <span className="hash-mono mt-1 block truncate text-[10px] text-slate-600">{shortHash(item.hash, 14, 6)}</span>
+                    <span className="block truncate text-xs font-semibold text-neutral-200">{item.title}</span>
+                    <span className="hash-mono mt-1 block truncate text-[10px] text-neutral-600">{shortHash(item.hash, 14, 6)}</span>
                   </span>
                   {flagged && <Badge tone="amber">Review</Badge>}
                 </button>
@@ -1126,45 +1126,45 @@ function CertificateScreen({
 
         <Panel className="print-sheet overflow-hidden p-4 sm:p-7">
           <div className="no-print mb-5 flex items-center justify-between gap-3">
-            <Badge tone="slate"><FileText className="h-3 w-3" /> Live preview</Badge>
-            <span className="text-[11px] text-slate-600">A4 · printable</span>
+            <Badge tone="neutral"><FileText className="h-3 w-3" /> Live preview</Badge>
+            <span className="text-[11px] text-neutral-600">A4 · printable</span>
           </div>
-          <div className="mx-auto max-w-[760px] bg-[#f7f8f5] p-7 text-slate-900 shadow-[0_18px_60px_rgba(0,0,0,0.35)] sm:p-11">
-            <div className="flex items-start justify-between border-b-2 border-slate-900 pb-5">
+          <div className="mx-auto max-w-[760px] bg-[#faf6ed] p-7 text-neutral-900 shadow-[0_18px_60px_rgba(0,0,0,0.35)] sm:p-11">
+            <div className="flex items-start justify-between border-b-2 border-neutral-900 pb-5">
               <div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-5 w-5 text-amber-700" />
                   <p className="text-sm font-bold tracking-tight">EVIDENCE LOCK</p>
                 </div>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-slate-500">Digital evidence summary</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-neutral-500">Digital evidence summary</p>
               </div>
               <div className="text-right">
-                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-500">Reference</p>
+                <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-neutral-500">Reference</p>
                 <p className="hash-mono text-sm font-bold">{reference}</p>
-                <p className="mt-1 text-[10px] text-slate-500">{new Date().toLocaleDateString()}</p>
+                <p className="mt-1 text-[10px] text-neutral-500">{new Date().toLocaleDateString()}</p>
               </div>
             </div>
 
             <div className="mt-7">
               <h2 className="font-display text-2xl font-bold tracking-tight">Certificate of digital fingerprints</h2>
-              <p className="mt-3 max-w-2xl text-[11px] leading-relaxed text-slate-600">
+              <p className="mt-3 max-w-2xl text-[11px] leading-relaxed text-neutral-600">
                 This record lists electronic items sealed by the user. Each SHA-256 digest identifies the exact bytes of the original file at the time of capture. Integrity can be re-checked by re-digesting the original.
               </p>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-5 border-y border-slate-300 py-4 text-[11px] sm:grid-cols-3">
-              <div><p className="font-bold uppercase tracking-wider text-slate-500">Prepared by</p><p className="mt-1 font-semibold">Evidence Lock user</p></div>
-              <div><p className="font-bold uppercase tracking-wider text-slate-500">Items listed</p><p className="mt-1 font-semibold">{items.length}</p></div>
-              <div><p className="font-bold uppercase tracking-wider text-slate-500">Chain head</p><p className="hash-mono mt-1 break-all font-semibold">{shortHash(evidence[0]?.hash ?? GENESIS_HASH, 12, 6)}</p></div>
+            <div className="mt-6 grid grid-cols-2 gap-5 border-y border-neutral-300 py-4 text-[11px] sm:grid-cols-3">
+              <div><p className="font-bold uppercase tracking-wider text-neutral-500">Prepared by</p><p className="mt-1 font-semibold">Evidence Lock user</p></div>
+              <div><p className="font-bold uppercase tracking-wider text-neutral-500">Items listed</p><p className="mt-1 font-semibold">{items.length}</p></div>
+              <div><p className="font-bold uppercase tracking-wider text-neutral-500">Chain head</p><p className="hash-mono mt-1 break-all font-semibold">{shortHash(evidence[0]?.hash ?? GENESIS_HASH, 12, 6)}</p></div>
             </div>
 
             <div className="mt-6 space-y-4">
-              {items.length === 0 && <p className="text-xs italic text-slate-500">No records selected.</p>}
+              {items.length === 0 && <p className="text-xs italic text-neutral-500">No records selected.</p>}
               {items.map((item, index) => (
-                <div key={item.id} className="break-inside-avoid rounded-lg border border-slate-300 bg-white p-4">
+                <div key={item.id} className="break-inside-avoid rounded-lg border border-neutral-300 bg-white p-4">
                   <div className="flex items-start justify-between gap-4">
                     <p className="text-xs font-bold">{String(index + 1).padStart(2, '0')}. {item.title}</p>
-                    <span className="whitespace-nowrap text-[10px] text-slate-500">{formatDate(item.createdAt)}</span>
+                    <span className="whitespace-nowrap text-[10px] text-neutral-500">{formatDate(item.createdAt)}</span>
                   </div>
                   <div className="mt-3 grid gap-2 text-[10px] sm:grid-cols-2">
                     <p><span className="font-bold">ID:</span> {item.id}</p>
@@ -1172,27 +1172,27 @@ function CertificateScreen({
                     <p><span className="font-bold">Device:</span> {item.device}</p>
                     <p><span className="font-bold">Size:</span> {item.size}</p>
                   </div>
-                  <div className="mt-3 rounded border border-slate-200 bg-slate-50 p-2.5">
-                    <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">SHA-256 (original)</p>
+                  <div className="mt-3 rounded border border-neutral-200 bg-neutral-50 p-2.5">
+                    <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-500">SHA-256 (original)</p>
                     <p className="hash-mono mt-1 break-all text-[10px] leading-relaxed">{item.hash}</p>
                   </div>
-                  <div className="mt-2 rounded border border-slate-200 bg-slate-50 p-2.5">
-                    <p className="text-[9px] font-bold uppercase tracking-wider text-slate-500">Previous chain digest</p>
+                  <div className="mt-2 rounded border border-neutral-200 bg-neutral-50 p-2.5">
+                    <p className="text-[9px] font-bold uppercase tracking-wider text-neutral-500">Previous chain digest</p>
                     <p className="hash-mono mt-1 break-all text-[10px] leading-relaxed">{item.prevHash}</p>
                   </div>
                 </div>
               ))}
             </div>
 
-            <div className="mt-9 border-t border-slate-300 pt-5 text-[10px] leading-relaxed text-slate-500">
-              <p className="font-bold text-slate-700">Note for legal review</p>
+            <div className="mt-9 border-t border-neutral-300 pt-5 text-[10px] leading-relaxed text-neutral-500">
+              <p className="font-bold text-neutral-700">Note for legal review</p>
               <p className="mt-1">
                 This summary is a tool to assist solicitors and support workers. It does not determine admissibility. A certificate under Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 should be obtained through the proper legal process.
               </p>
             </div>
             <div className="mt-10 flex items-end justify-between gap-8">
-              <div className="flex-1 border-t border-slate-400 pt-2 text-[10px] text-slate-500">User signature</div>
-              <div className="flex-1 border-t border-slate-400 pt-2 text-[10px] text-slate-500">Date / place</div>
+              <div className="flex-1 border-t border-neutral-400 pt-2 text-[10px] text-neutral-500">User signature</div>
+              <div className="flex-1 border-t border-neutral-400 pt-2 text-[10px] text-neutral-500">Date / place</div>
             </div>
           </div>
         </Panel>
@@ -1221,7 +1221,7 @@ function SettingsScreen({
       <div className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
         <Panel className="p-5 sm:p-7">
           <h3 className="font-display text-base font-bold text-white">Privacy controls</h3>
-          <p className="mt-1 text-xs text-slate-500">Tune how the app behaves in public and private spaces.</p>
+          <p className="mt-1 text-xs text-neutral-500">Tune how the app behaves in public and private spaces.</p>
           <div className="mt-6 space-y-3">
             <Toggle checked={settings.offline} onChange={(v) => onSetting('offline', v)} label="Offline-first operation" description="Keep all evidence and metadata on this device." />
             <Toggle checked={settings.trusted} onChange={(v) => onSetting('trusted', v)} label="Trusted timestamp when online" description="Add a signed time reference for the hash only." />
@@ -1234,18 +1234,18 @@ function SettingsScreen({
           <Panel className="glass-strong p-6">
             <Badge tone="mint"><ShieldCheck className="h-3 w-3" /> Local vault</Badge>
             <h3 className="mt-5 font-display text-xl font-bold text-white">Your data stays here.</h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-400">
+            <p className="mt-2 text-xs leading-relaxed text-neutral-400">
               This prototype stores only evidence metadata in browser storage. File bytes are read to calculate a digest and then discarded.
             </p>
             <div className="mt-5 space-y-2 text-xs">
               {['SHA-256 via Web Crypto', 'No network upload', 'Quick exit shortcut'].map((item) => (
-                <p key={item} className="flex items-center gap-2 text-slate-400"><Check className="h-3 w-3 text-mint" /> {item}</p>
+                <p key={item} className="flex items-center gap-2 text-neutral-400"><Check className="h-3 w-3 text-mint" /> {item}</p>
               ))}
             </div>
           </Panel>
           <Panel className="p-6">
             <h3 className="font-display text-base font-bold text-white">Demo access</h3>
-            <p className="mt-2 text-xs text-slate-500">Secure PIN 2468 · Dummy code 1111</p>
+            <p className="mt-2 text-xs text-neutral-500">Secure PIN 2468 · Dummy code 1111</p>
             <Button variant="outline" className="mt-4 w-full" onClick={onUnlock}><KeyRound className="h-4 w-4" /> Return to unlock</Button>
           </Panel>
         </div>
@@ -1261,31 +1261,31 @@ function SafeScreen({ onReturn }: { onReturn: () => void }) {
     return () => window.clearInterval(timer)
   }, [])
   return (
-    <main className="relative z-10 min-h-screen bg-[#eef2f6] p-5 text-slate-800">
+    <main className="relative z-10 min-h-screen bg-black p-5 text-neutral-100">
       <div className="mx-auto max-w-2xl">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 text-sm font-semibold text-slate-600"><Home className="h-4 w-4" /> Public browser</div>
-          <button onClick={onReturn} className="text-xs font-medium text-slate-400 underline-offset-4 hover:underline">Return</button>
+          <div className="flex items-center gap-2 text-sm font-semibold text-amber-300"><Home className="h-4 w-4" /> Public browser</div>
+          <button onClick={onReturn} className="text-xs font-medium text-neutral-500 underline-offset-4 hover:underline">Return</button>
         </div>
-        <div className="mt-16 rounded-3xl border border-slate-200 bg-white p-8 shadow-sm">
-          <p className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">Today</p>
-          <p className="mt-3 font-display text-6xl font-bold tracking-tight text-slate-800">
+        <div className="mt-16 rounded-3xl border border-white/10 bg-[#080808] p-8 shadow-[0_20px_60px_rgba(0,0,0,0.6)]">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-neutral-400">Today</p>
+          <p className="mt-3 font-display text-6xl font-bold tracking-tight text-white">
             {clock.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </p>
-          <p className="mt-2 text-sm text-slate-500">{clock.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
+          <p className="mt-2 text-sm text-neutral-400">{clock.toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}</p>
           <div className="mt-10 grid grid-cols-2 gap-3">
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-xs text-slate-500">Weather</p>
-              <p className="mt-2 font-display text-2xl font-bold text-slate-700">22°</p>
-              <p className="mt-1 text-xs text-slate-400">Mostly clear</p>
+            <div className="rounded-2xl bg-white/[0.035] p-5">
+              <p className="text-xs text-neutral-500">Weather</p>
+              <p className="mt-2 font-display text-2xl font-bold text-amber-300">22°</p>
+              <p className="mt-1 text-xs text-neutral-400">Mostly clear</p>
             </div>
-            <div className="rounded-2xl bg-slate-50 p-5">
-              <p className="text-xs text-slate-500">Notes</p>
-              <p className="mt-2 text-sm text-slate-500">Nothing saved on this device.</p>
+            <div className="rounded-2xl bg-white/[0.035] p-5">
+              <p className="text-xs text-neutral-500">Notes</p>
+              <p className="mt-2 text-sm text-neutral-500">Nothing saved on this device.</p>
             </div>
           </div>
         </div>
-        <p className="mt-8 text-center text-xs text-slate-400">Evidence Lock is hidden. You are safe to browse.</p>
+        <p className="mt-8 text-center text-xs text-neutral-600">Evidence Lock is hidden. You are safe to browse.</p>
       </div>
     </main>
   )
@@ -1641,7 +1641,7 @@ export default function App() {
             initial={{ opacity: 0, y: 20, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            className="fixed bottom-24 left-1/2 z-[60] flex -translate-x-1/2 items-center gap-2 rounded-full border border-mint/25 bg-ink-800/95 px-5 py-3 text-xs font-semibold text-slate-100 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:bottom-8"
+            className="fixed bottom-24 left-1/2 z-[60] flex -tranneutral-x-1/2 items-center gap-2 rounded-full border border-mint/25 bg-ink-800/95 px-5 py-3 text-xs font-semibold text-neutral-100 shadow-[0_18px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:bottom-8"
           >
             <CheckCircle2 className="h-4 w-4 text-mint" /> {toast}
           </motion.div>
@@ -1664,26 +1664,26 @@ export default function App() {
           <div className="space-y-5">
             <div className="flex items-center justify-between gap-3">
               <Badge tone={statusMeta(selected.status).tone}><span className={cn('h-1.5 w-1.5 rounded-full', statusMeta(selected.status).dot)} />{statusMeta(selected.status).label}</Badge>
-              <span className="text-xs text-slate-500">{timeAgo(selected.createdAt)}</span>
+              <span className="text-xs text-neutral-500">{timeAgo(selected.createdAt)}</span>
             </div>
             <div className="grid grid-cols-2 gap-3 text-xs">
-              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-slate-600">Type</p><p className="mt-1 font-semibold text-slate-200">{kindMeta(selected.kind).label}</p></div>
-              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-slate-600">Size</p><p className="mt-1 font-semibold text-slate-200">{selected.size}</p></div>
-              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-slate-600">Captured</p><p className="mt-1 font-semibold text-slate-200">{formatDate(selected.createdAt)}</p></div>
-              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-slate-600">Device</p><p className="mt-1 font-semibold text-slate-200">{selected.device}</p></div>
+              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-neutral-600">Type</p><p className="mt-1 font-semibold text-neutral-200">{kindMeta(selected.kind).label}</p></div>
+              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-neutral-600">Size</p><p className="mt-1 font-semibold text-neutral-200">{selected.size}</p></div>
+              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-neutral-600">Captured</p><p className="mt-1 font-semibold text-neutral-200">{formatDate(selected.createdAt)}</p></div>
+              <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3"><p className="text-[9px] uppercase tracking-wider text-neutral-600">Device</p><p className="mt-1 font-semibold text-neutral-200">{selected.device}</p></div>
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-600">Original SHA-256</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-600">Original SHA-256</p>
               <div className="mt-2 rounded-xl border border-mint/15 bg-mint/[0.035] p-3">
                 <p className="hash-mono break-all text-[11px] leading-relaxed text-mint-soft">{selected.hash}</p>
               </div>
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-600">Previous chain digest</p>
-              <p className="hash-mono mt-2 break-all rounded-xl border border-white/[0.07] bg-black/20 p-3 text-[11px] leading-relaxed text-slate-400">{selected.prevHash}</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-600">Previous chain digest</p>
+              <p className="hash-mono mt-2 break-all rounded-xl border border-white/[0.07] bg-black/20 p-3 text-[11px] leading-relaxed text-neutral-400">{selected.prevHash}</p>
             </div>
             <div>
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-600">Integrity timeline</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-600">Integrity timeline</p>
               <div className="mt-3 space-y-3">
                 {[
                   ['Original captured', 'Device clock recorded'],
@@ -1693,14 +1693,14 @@ export default function App() {
                 ].map(([title, text], index) => (
                   <div key={title} className="flex gap-3">
                     <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-mint/25 bg-mint/[0.06] text-[10px] font-bold text-mint">{index + 1}</span>
-                    <div><p className="text-xs font-semibold text-slate-200">{title}</p><p className="mt-0.5 text-[11px] text-slate-600">{text}</p></div>
+                    <div><p className="text-xs font-semibold text-neutral-200">{title}</p><p className="mt-0.5 text-[11px] text-neutral-600">{text}</p></div>
                   </div>
                 ))}
               </div>
             </div>
             <div className="rounded-xl border border-white/[0.07] bg-white/[0.02] p-4">
-              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-slate-600">Notes</p>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">{selected.notes}</p>
+              <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-neutral-600">Notes</p>
+              <p className="mt-2 text-xs leading-relaxed text-neutral-400">{selected.notes}</p>
             </div>
           </div>
         )}

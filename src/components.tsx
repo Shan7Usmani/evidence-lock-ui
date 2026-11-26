@@ -12,12 +12,12 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-gradient-to-r from-mint to-cyan text-ink-950 shadow-[0_10px_34px_rgba(245,183,77,0.22)] hover:shadow-[0_14px_44px_rgba(245,183,77,0.32)] hover:brightness-105',
+          'bg-gradient-to-r from-mint to-cyan text-ink-950 shadow-[0_10px_34px_rgba(255,176,0,0.22)] hover:shadow-[0_14px_44px_rgba(255,176,0,0.32)] hover:brightness-105',
         secondary:
-          'border border-white/12 bg-white/[0.055] text-slate-100 hover:border-white/25 hover:bg-white/[0.09]',
+          'border border-white/12 bg-white/[0.055] text-neutral-100 hover:border-white/25 hover:bg-white/[0.09]',
         outline:
           'border border-mint/35 bg-mint/[0.06] text-mint-soft hover:border-mint/60 hover:bg-mint/[0.12]',
-        ghost: 'text-slate-400 hover:bg-white/[0.06] hover:text-slate-100',
+        ghost: 'text-neutral-400 hover:bg-white/[0.06] hover:text-neutral-100',
         danger:
           'border border-danger/35 bg-danger/10 text-danger hover:border-danger/60 hover:bg-danger/16',
       },
@@ -64,10 +64,10 @@ const badgeVariants = cva(
         cyan: 'border-cyan/25 bg-cyan/10 text-cyan',
         amber: 'border-amber/30 bg-amber/10 text-amber',
         danger: 'border-danger/30 bg-danger/10 text-danger',
-        slate: 'border-white/12 bg-white/[0.05] text-slate-400',
+        neutral: 'border-white/12 bg-white/[0.05] text-neutral-400',
       },
     },
-    defaultVariants: { tone: 'slate' },
+    defaultVariants: { tone: 'neutral' },
   },
 )
 
@@ -84,7 +84,7 @@ export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttribute
     <input
       ref={ref}
       className={cn(
-        'h-12 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 text-sm text-slate-100 outline-none transition placeholder:text-slate-600 focus:border-mint/50 focus:bg-mint/[0.04] focus:ring-2 focus:ring-mint/10',
+        'h-12 w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 text-sm text-neutral-100 outline-none transition placeholder:text-neutral-600 focus:border-mint/50 focus:bg-mint/[0.04] focus:ring-2 focus:ring-mint/10',
         className,
       )}
       {...props}
@@ -113,8 +113,8 @@ export function Toggle({
       className="flex w-full items-center justify-between gap-5 rounded-2xl border border-white/[0.07] bg-white/[0.02] px-4 py-4 text-left transition hover:border-white/15 hover:bg-white/[0.04]"
     >
       <span>
-        <span className="block text-sm font-semibold text-slate-100">{label}</span>
-        <span className="mt-1 block text-xs leading-relaxed text-slate-500">{description}</span>
+        <span className="block text-sm font-semibold text-neutral-100">{label}</span>
+        <span className="mt-1 block text-xs leading-relaxed text-neutral-500">{description}</span>
       </span>
       <span
         className={cn(
@@ -125,7 +125,7 @@ export function Toggle({
         <span
           className={cn(
             'absolute top-0.5 h-[18px] w-[18px] rounded-full transition-all',
-            checked ? 'left-[21px] bg-mint shadow-[0_0_12px_rgba(245,183,77,0.7)]' : 'left-0.5 bg-slate-500',
+            checked ? 'left-[21px] bg-mint shadow-[0_0_12px_rgba(255,176,0,0.7)]' : 'left-0.5 bg-neutral-500',
           )}
         />
       </span>
@@ -179,7 +179,7 @@ export function Sheet({
                   Detailed evidence record and integrity information.
                 </DialogPrimitive.Description>
               </div>
-              <DialogPrimitive.Close className="rounded-lg p-2 text-slate-500 transition hover:bg-white/[0.06] hover:text-white">
+              <DialogPrimitive.Close className="rounded-lg p-2 text-neutral-500 transition hover:bg-white/[0.06] hover:text-white">
                 <X className="h-4 w-4" />
               </DialogPrimitive.Close>
             </div>
