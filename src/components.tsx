@@ -12,7 +12,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         primary:
-          'bg-gradient-to-r from-mint to-cyan text-ink-950 shadow-[0_10px_34px_rgba(76,230,189,0.22)] hover:shadow-[0_14px_44px_rgba(76,230,189,0.32)] hover:brightness-105',
+          'bg-gradient-to-r from-mint to-cyan text-ink-950 shadow-[0_10px_34px_rgba(245,183,77,0.22)] hover:shadow-[0_14px_44px_rgba(245,183,77,0.32)] hover:brightness-105',
         secondary:
           'border border-white/12 bg-white/[0.055] text-slate-100 hover:border-white/25 hover:bg-white/[0.09]',
         outline:
@@ -125,7 +125,7 @@ export function Toggle({
         <span
           className={cn(
             'absolute top-0.5 h-[18px] w-[18px] rounded-full transition-all',
-            checked ? 'left-[21px] bg-mint shadow-[0_0_12px_rgba(76,230,189,0.7)]' : 'left-0.5 bg-slate-500',
+            checked ? 'left-[21px] bg-mint shadow-[0_0_12px_rgba(245,183,77,0.7)]' : 'left-0.5 bg-slate-500',
           )}
         />
       </span>

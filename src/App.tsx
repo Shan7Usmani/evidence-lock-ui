@@ -82,7 +82,7 @@ const routeLabels: Record<Route, string> = {
 function BrandMark({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mint to-cyan text-ink-950 shadow-[0_8px_28px_rgba(76,230,189,0.28)]">
+      <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mint to-cyan text-ink-950 shadow-[0_8px_28px_rgba(245,183,77,0.28)]">
         <ShieldCheck className="h-5 w-5" strokeWidth={2.4} />
         <span className="absolute -inset-1 rounded-2xl border border-mint/20" />
       </div>
@@ -184,11 +184,11 @@ function UnlockScreen({
                 <motion.div
                   animate={{ scale: [1, 1.04, 1] }}
                   transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-mint/20 to-cyan/10 shadow-[0_0_80px_rgba(76,230,189,0.18)]"
+                  className="relative flex h-28 w-28 items-center justify-center rounded-full bg-gradient-to-br from-mint/20 to-cyan/10 shadow-[0_0_80px_rgba(245,183,77,0.18)]"
                 >
                   <Fingerprint className="h-16 w-16 text-mint" strokeWidth={1.2} />
                 </motion.div>
-                <div className="scan-line absolute left-8 right-8 h-px bg-gradient-to-r from-transparent via-mint to-transparent shadow-[0_0_16px_rgba(76,230,189,0.8)]" />
+                <div className="scan-line absolute left-8 right-8 h-px bg-gradient-to-r from-transparent via-mint to-transparent shadow-[0_0_16px_rgba(245,183,77,0.8)]" />
               </div>
             </div>
             <div>
@@ -330,7 +330,7 @@ function AppShell({
                 className={cn(
                   'group flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium transition',
                   route === item
-                    ? 'bg-mint/[0.1] text-mint-soft shadow-[inset_0_0_0_1px_rgba(76,230,189,0.14)]'
+                    ? 'bg-mint/[0.1] text-mint-soft shadow-[inset_0_0_0_1px_rgba(245,183,77,0.14)]'
                     : 'text-slate-500 hover:bg-white/[0.04] hover:text-slate-200',
                 )}
               >
@@ -525,7 +525,7 @@ function Dashboard({
           <div className="relative mx-auto flex h-40 w-40 items-center justify-center lg:mx-0">
             <div
               className="absolute inset-0 rounded-full"
-              style={{ background: `conic-gradient(#4ce6bd ${Math.max(72, 100 - flagged * 6)}%, rgba(255,255,255,0.06) 0)` }}
+              style={{ background: `conic-gradient(#f5b74d ${Math.max(72, 100 - flagged * 6)}%, rgba(255,255,255,0.06) 0)` }}
             />
             <div className="absolute inset-3 rounded-full bg-ink-900" />
             <div className="relative text-center">
@@ -700,7 +700,7 @@ function CaptureScreen({
               <p className="mt-1 text-xs text-slate-500">Original stays on this device</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <label htmlFor="capture-file">
-                  <span className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-mint to-cyan px-5 text-sm font-semibold text-ink-950 shadow-[0_10px_34px_rgba(76,230,189,0.22)]">
+                  <span className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-mint to-cyan px-5 text-sm font-semibold text-ink-950 shadow-[0_10px_34px_rgba(245,183,77,0.22)]">
                     <UploadCloud className="h-4 w-4" /> Choose file
                   </span>
                   <input
@@ -999,7 +999,7 @@ function VerifyScreen({
               <motion.div key="scanning" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
                 <Panel className="flex min-h-[330px] flex-col items-center justify-center p-8 text-center">
                   <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border border-mint/20 bg-mint/[0.04]">
-                    <div className="scan-line absolute left-4 right-4 h-px bg-mint shadow-[0_0_16px_rgba(76,230,189,0.8)]" />
+                    <div className="scan-line absolute left-4 right-4 h-px bg-mint shadow-[0_0_16px_rgba(245,183,77,0.8)]" />
                     <Hash className="h-12 w-12 text-mint" strokeWidth={1.2} />
                   </div>
                   <p className="mt-6 font-display text-lg font-bold text-white">Computing digest…</p>
@@ -1133,7 +1133,7 @@ function CertificateScreen({
             <div className="flex items-start justify-between border-b-2 border-slate-900 pb-5">
               <div>
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="h-5 w-5 text-emerald-700" />
+                  <ShieldCheck className="h-5 w-5 text-amber-700" />
                   <p className="text-sm font-bold tracking-tight">EVIDENCE LOCK</p>
                 </div>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-slate-500">Digital evidence summary</p>
